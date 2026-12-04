@@ -1,0 +1,9 @@
+{
+  "name": "credit-card-fraud-detection-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static project landing page for Ajith Francis Santhiyagu's credit card fraud detection project",
+  "engines": {
+    "node": "26.x"
+  }
+}

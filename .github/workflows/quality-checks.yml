@@ -1,0 +1,72 @@
+name: Repository quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate website and project files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate HTML and project metadata
+        run: |
+          python - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class PageCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title_open = False
+                  self.title_text = []
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title_open = True
+                  if tag == "a":
+                      self.links.append(attrs.get("href", ""))
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.title_open = False
+              def handle_data(self, data):
+                  if self.title_open:
+                      self.title_text.append(data)
+
+          page = Path("index.html")
+          assert page.exists(), "index.html is missing"
+          parser = PageCheck()
+          parser.feed(page.read_text(encoding="utf-8"))
+          assert "".join(parser.title_text).strip(), "HTML title is missing"
+          assert any("github.com/Ajithf" in link for link in parser.links), "GitHub profile link missing"
+          assert any("Credit_Card_Fraud_Detection_Professional.ipynb" in link for link in parser.links), "Professional notebook link missing"
+
+          metadata = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          assert metadata.get("private") is True, "package.json should remain private"
+          assert metadata.get("engines", {}).get("node"), "Node engine declaration missing"
+
+          notebook = Path("Credit_Card_Fraud_Detection_Professional.ipynb")
+          assert notebook.exists(), "Professional notebook is missing"
+          nb = json.loads(notebook.read_text(encoding="utf-8"))
+          assert nb.get("nbformat") == 4, "Unexpected notebook format"
+
+          requirements = [line.strip() for line in Path("requirements.txt").read_text().splitlines() if line.strip() and not line.startswith("#")]
+          assert requirements, "requirements.txt is empty"
+          print("Quality checks passed.")
+          PY

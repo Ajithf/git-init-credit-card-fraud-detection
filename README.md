@@ -1,47 +1,61 @@
 # Credit Card Fraud Detection
+### Machine Learning • Imbalanced Classification • Model Evaluation
 
-A Python-based exploratory machine-learning project focused on analysing anonymised credit-card transaction data and supporting fraud-detection workflows.
+A notebook-based machine-learning project exploring credit-card transaction fraud detection, with a focus on class imbalance and responsible model evaluation.
+
+**Author:** Ajith Francis Santhiyagu
+
+- **Portfolio:** https://ajithfrancissanthiyagu.netlify.app/
+- **GitHub:** https://github.com/Ajithf
+
+## Project notebooks
+
+| Notebook | Purpose |
+| --- | --- |
+| [Credit_Card_Fraud_Detection_Professional.ipynb](Credit_Card_Fraud_Detection_Professional.ipynb) | Clean workflow with leakage-aware train/test splitting, SMOTE pipelines and evaluation |
+| [Credit_card.ipynb](Credit_card.ipynb) | Original exploratory notebook, retained for reference |
 
 ## Project overview
 
-Credit-card fraud detection is a highly imbalanced classification problem: fraudulent transactions are rare compared with legitimate transactions. This project provides a notebook-based environment for exploring transaction data and developing an analytical approach to identifying potentially fraudulent activity.
+Fraud detection is an imbalanced binary-classification problem: legitimate transactions substantially outnumber fraudulent ones. Accuracy alone can therefore hide poor fraud detection. The professional notebook reports precision, recall, F1-score, average precision, ROC-AUC and confusion matrices.
 
 ## Dataset
 
-The notebook currently loads a CSV file named `creditcard.csv` from `/content/creditcard.csv`.
+The original notebook preview shows **284,807 rows and 31 columns**, including `Time`, `V1`–`V28`, `Amount` and `Class`. The CSV dataset is not stored in this repository.
 
-The dataset preview in the notebook shows:
+The professional notebook searches for `creditcard.csv` in:
+- `/content/creditcard.csv` (Google Colab)
+- `creditcard.csv` (notebook working directory)
+- `data/creditcard.csv`
 
-- **284,807 transactions**
-- **31 columns**
-- Features named `Time`, `V1`–`V28`, `Amount`, and `Class`
+Obtain the dataset separately from a source you are authorised to use. Do not commit sensitive or restricted data to the repository.
 
-The dataset file is not currently included in this repository. Place the dataset at the path expected by the notebook, or update the loading cell to match your own file location. Only use a dataset you are authorised to access.
+## Run the professional notebook
 
-## Repository contents
+1. Open [Credit_Card_Fraud_Detection_Professional.ipynb](Credit_Card_Fraud_Detection_Professional.ipynb) in Google Colab or Jupyter.
+2. Upload or place `creditcard.csv` in one of the supported locations.
+3. Run the cells from top to bottom. The first setup cell installs `imbalanced-learn`.
+4. Review the generated evaluation metrics and plots; results are produced at runtime and are not pre-claimed here.
 
-| File | Description |
-| --- | --- |
-| `Credit_card.ipynb` | Main Jupyter notebook for the project |
+For a local environment, install dependencies with:
 
-## Getting started
+```bash
+pip install -r requirements.txt
+```
 
-1. Clone or download this repository.
-2. Open `Credit_card.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
-3. Obtain the dataset separately and make it available at `/content/creditcard.csv` (or update the notebook's CSV path).
-4. Run the notebook cells in order.
+## Methodology and evaluation notes
 
-## Current scope
+The professional workflow splits the original data into training and test sets before resampling. SMOTE is fitted only within the training pipeline; the test set retains its original class distribution. This avoids the data leakage present in the original notebook's resampling sequence.
 
-The notebook includes initial data loading, inspection of the dataset columns and dimensions, and a data-preprocessing section. Further modelling steps, evaluation metrics, and results should be documented here once they have been verified in the completed notebook.
+Two baseline models are compared:
+- Logistic Regression with feature scaling and SMOTE
+- Random Forest with SMOTE
 
-## Responsible use
+The models are educational baselines. Threshold selection, cross-validation, temporal validation, calibration, cost-sensitive evaluation and monitoring are potential future extensions.
 
-This is an educational and analytical project, not a production fraud-prevention system. Model outputs should not be used as the sole basis for financial decisions. Any future evaluation should account for class imbalance and report appropriate fraud-detection metrics.
+## Responsible use and limitations
 
-## Author
+This project is for learning and analytical demonstration. It is not a production fraud-prevention system, and model predictions should not be used as the sole basis for financial decisions. Performance must be independently validated before any real-world use.
 
+---
 **Ajith Francis Santhiyagu**
-
-- Portfolio: https://ajithfrancissanthiyagu.netlify.app/
-- GitHub: https://github.com/Ajithf

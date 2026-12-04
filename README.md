@@ -8,12 +8,12 @@ A notebook-based machine-learning project exploring credit-card transaction frau
 - **Portfolio:** https://ajithfrancissanthiyagu.netlify.app/
 - **GitHub:** https://github.com/Ajithf
 
-## Project notebooks
+## Project resources
 
-| Notebook | Purpose |
-| --- | --- |
-| [Credit_Card_Fraud_Detection_Professional.ipynb](Credit_Card_Fraud_Detection_Professional.ipynb) | Clean workflow with leakage-aware train/test splitting, SMOTE pipelines and evaluation |
-| [Credit_card.ipynb](Credit_card.ipynb) | Original exploratory notebook, retained for reference |
+- [Live project website](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)
+- [Architecture and evaluation workflow](ARCHITECTURE.md)
+- [Professional notebook](Credit_Card_Fraud_Detection_Professional.ipynb)
+- [Original exploratory notebook](Credit_card.ipynb)
 
 ## Project overview
 

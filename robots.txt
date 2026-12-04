@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/sitemap.xml

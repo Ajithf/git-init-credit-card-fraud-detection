@@ -1,6 +1,9 @@
 # Credit Card Fraud Detection
 ### Machine Learning • Imbalanced Classification • Model Evaluation
 
+![Quality checks](https://github.com/Ajithf/git-init-credit-card-fraud-detection/actions/workflows/quality-checks.yml/badge.svg)
+[![Live project](https://img.shields.io/badge/Project-Website-2563eb)](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)
+
 A notebook-based machine-learning project exploring credit-card transaction fraud detection, with a focus on class imbalance and responsible model evaluation.
 
 **Author:** Ajith Francis Santhiyagu

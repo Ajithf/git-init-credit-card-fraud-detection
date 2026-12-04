@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local datasets and generated data (do not commit sensitive data)
+creditcard.csv
+data/
+*.parquet
+
+# Local environment and editor files
+.env
+.DS_Store
+.vscode/
+.idea/
+
+# Model artefacts
+*.pkl
+*.joblib
+*.h5

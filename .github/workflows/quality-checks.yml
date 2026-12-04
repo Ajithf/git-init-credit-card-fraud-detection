@@ -68,5 +68,13 @@ jobs:
 
           requirements = [line.strip() for line in Path("requirements.txt").read_text().splitlines() if line.strip() and not line.startswith("#")]
           assert requirements, "requirements.txt is empty"
+
+          assert Path("favicon.svg").exists(), "Project favicon is missing"
+          assert Path("robots.txt").exists(), "robots.txt is missing"
+          sitemap = Path("sitemap.xml").read_text(encoding="utf-8")
+          assert "<urlset" in sitemap and "<loc>" in sitemap, "Sitemap is invalid"
+          html = page.read_text(encoding="utf-8")
+          assert 'property="og:title"' in html, "Open Graph title is missing"
+          assert 'rel="canonical"' in html, "Canonical URL is missing"
           print("Quality checks passed.")
           PY

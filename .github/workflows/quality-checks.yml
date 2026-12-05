@@ -56,6 +56,7 @@ jobs:
           assert "".join(parser.title_text).strip(), "HTML title is missing"
           assert any("github.com/Ajithf" in link for link in parser.links), "GitHub profile link missing"
           assert any("Credit_Card_Fraud_Detection_Professional.ipynb" in link for link in parser.links), "Professional notebook link missing"
+          assert any("MODEL_EVALUATION_RESULTS.md" in link for link in parser.links), "Evaluation report link missing"
 
           metadata = json.loads(Path("package.json").read_text(encoding="utf-8"))
           assert metadata.get("private") is True, "package.json should remain private"
@@ -65,6 +66,12 @@ jobs:
           assert notebook.exists(), "Professional notebook is missing"
           nb = json.loads(notebook.read_text(encoding="utf-8"))
           assert nb.get("nbformat") == 4, "Unexpected notebook format"
+          assert Path("MODEL_EVALUATION_RESULTS.md").exists(), "Measured evaluation report is missing"
+          assert Path("model_evaluation_results.csv").exists(), "Measured metrics CSV is missing"
+          metrics = Path("model_evaluation_results.csv").read_text(encoding="utf-8")
+          assert "Logistic Regression + SMOTE" in metrics and "Random Forest (class-weighted)" in metrics
+          vercel = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+          assert any(h.get("key", "").lower() == "x-robots-tag" and "index" in h.get("value", "") for item in vercel.get("headers", []) for h in item.get("headers", [])), "Explicit indexing header missing"
 
           requirements = [line.strip() for line in Path("requirements.txt").read_text().splitlines() if line.strip() and not line.startswith("#")]
           assert requirements, "requirements.txt is empty"

@@ -4,6 +4,6 @@
   "private": true,
   "description": "Static project landing page for Ajith Francis Santhiyagu's credit card fraud detection project",
   "engines": {
-    "node": "26.x"
+    "node": "24.x"
   }
 }

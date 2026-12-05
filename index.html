@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Credit Card Fraud Detection — an educational machine-learning project by Ajith Francis Santhiyagu, focused on imbalanced classification and leakage-aware model evaluation.">
+  <meta name="description" content="Credit Card Fraud Detection by Ajith Francis Santhiyagu. An educational machine-learning study with measured holdout results, imbalanced classification and transparent methodology.">
   <meta name="author" content="Ajith Francis Santhiyagu">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
-  <meta property="og:description" content="An educational machine-learning project exploring imbalanced classification, leakage-aware resampling and responsible model evaluation.">
+  <meta property="og:description" content="Measured model evaluation on a stratified holdout set, with transparent fraud detection methodology and limitations.">
   <meta property="og:url" content="https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
@@ -22,12 +22,13 @@
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#172b4d 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
     header{padding:26px 0;border-bottom:1px solid var(--line)}.brand{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700}
-    main{padding:76px 0 54px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    main{padding:68px 0 54px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
     h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-.045em;max-width:850px;margin:18px 0}
     .lead{font-size:19px;color:var(--muted);max-width:760px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 52px}.btn{display:inline-flex;padding:12px 18px;border:1px solid var(--line);border-radius:10px;font-weight:650}.primary{background:#dceaff;color:#0b1425;border-color:#dceaff}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 45px}.btn{display:inline-flex;padding:12px 18px;border:1px solid var(--line);border-radius:10px;font-weight:650}.primary{background:#dceaff;color:#0b1425;border-color:#dceaff}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#131e31,#0e1726);border:1px solid var(--line);border-radius:15px;padding:22px}.card h2{font-size:16px;margin:0 0 8px}.card p{color:var(--muted);margin:0;font-size:14px}
-    section{margin:42px 0}.section-title{font-size:22px;letter-spacing:-.02em}.panel{border:1px solid var(--line);border-radius:15px;padding:24px;background:#0e1726}.panel p{color:var(--muted)}
+    section{margin:42px 0}.section-title{font-size:22px;letter-spacing:-.02em}.panel{border:1px solid var(--line);border-radius:15px;padding:24px;background:#0e1726;overflow-x:auto}.panel p{color:var(--muted)}
+    table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#cfe0f5}
     .notice{border-left:3px solid var(--green);padding:12px 16px;background:#101f29;color:#c7d8e7;border-radius:0 8px 8px 0}
     footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:13px}
     @media(max-width:720px){main{padding-top:48px}.grid{grid-template-columns:1fr}h1{font-size:42px}}
@@ -38,40 +39,53 @@
   <main class="wrap">
     <div class="eyebrow">Applied machine learning · Financial analytics</div>
     <h1>Credit Card<br>Fraud Detection</h1>
-    <p class="lead">An educational machine-learning project exploring imbalanced transaction classification, leakage-aware resampling and responsible model evaluation.</p>
+    <p class="lead">An educational machine-learning study of imbalanced transaction classification, leakage-aware preprocessing and measured model evaluation.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/Credit_Card_Fraud_Detection_Professional.ipynb">Explore professional notebook ↗</a>
-      <a class="btn" href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/ARCHITECTURE.md">View architecture ↗</a>
+      <a class="btn" href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/MODEL_EVALUATION_RESULTS.md">Read full evaluation ↗</a>
       <a class="btn" href="https://github.com/Ajithf/git-init-credit-card-fraud-detection">View source repository ↗</a>
-      <a class="btn" href="https://ajithfrancissanthiyagu.netlify.app/">Portfolio ↗</a>
+      <a class="btn" href="https://ajithfrancissanthiyagu.netlify.app/">Main portfolio ↗</a>
     </div>
     <div class="grid">
-      <article class="card"><h2>Problem focus</h2><p>Fraud detection is an imbalanced binary-classification challenge where accuracy alone can be misleading.</p></article>
-      <article class="card"><h2>Methodology</h2><p>Train/test separation before SMOTE, with resampling applied only inside training pipelines.</p></article>
-      <article class="card"><h2>Model evaluation</h2><p>Precision, recall, F1-score, average precision, ROC-AUC and confusion-matrix analysis.</p></article>
+      <article class="card"><h2>Dataset audit</h2><p>284,807 original rows · 1,081 exact duplicates removed · no missing values.</p></article>
+      <article class="card"><h2>Evaluation design</h2><p>Stratified 80/20 holdout split. Test data retains its original class distribution.</p></article>
+      <article class="card"><h2>Models compared</h2><p>Logistic Regression with training-only SMOTE and a class-weighted Random Forest.</p></article>
     </div>
+    <section>
+      <h2 class="section-title">Measured holdout results</h2>
+      <div class="panel">
+        <p>Evaluation on the supplied dataset after duplicate removal; random state 42. The test set contained 56,746 transactions, including 95 fraud cases.</p>
+        <table>
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Avg. precision</th><th>ROC-AUC</th></tr></thead>
+          <tbody>
+            <tr><td>Logistic Regression + SMOTE</td><td>97.37%</td><td>5.30%</td><td>87.37%</td><td>10.00%</td><td>0.6750</td><td>0.9626</td></tr>
+            <tr><td>Random Forest (class-weighted)</td><td>99.95%</td><td>95.83%</td><td>72.63%</td><td>82.63%</td><td>0.8106</td><td>0.9338</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Interpretation:</strong> Logistic Regression found more fraud cases but generated many false alerts. Random Forest was more precise but missed more fraud cases. The appropriate model depends on the cost of missed fraud versus manual review.</p>
+        <p><a href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/MODEL_EVALUATION_RESULTS.md">Full dataset audit, confusion matrices and limitations ↗</a></p>
+      </div>
+    </section>
+    <section>
+      <h2 class="section-title">Methodology and transparency</h2>
+      <div class="panel">
+        <p><strong>Data preparation:</strong> exact duplicate rows removed before the split; no missing values found.</p>
+        <p><strong>Leakage control:</strong> SMOTE is applied only inside the Logistic Regression training pipeline. Random Forest uses class weighting, not SMOTE. Both models share the same untouched test set.</p>
+        <p><strong>Limitations:</strong> these are baseline results from one random holdout split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
+        <p class="notice">This is an educational analytical project, not a production fraud-prevention service. Predictions should not be used as the sole basis for financial decisions.</p>
+      </div>
+    </section>
     <section>
       <h2 class="section-title">Project workflow</h2>
       <div class="panel">
-        <p><strong>01 · Data inspection</strong> — review schema, missing values, duplicates and class distribution.</p>
-        <p><strong>02 · Data preparation</strong> — separate training and test sets using stratified sampling.</p>
-        <p><strong>03 · Model development</strong> — compare Logistic Regression and Random Forest baselines with training-only SMOTE.</p>
-        <p><strong>04 · Evaluation</strong> — assess precision/recall trade-offs on the untouched test set.</p>
-        <p><strong>05 · Interpretation</strong> — consider false negatives, false positives and operational constraints.</p>
+        <p><strong>01 · Inspect</strong> — schema, missing values, duplicates and class distribution.</p>
+        <p><strong>02 · Split</strong> — stratified train/test separation.</p>
+        <p><strong>03 · Train</strong> — Logistic Regression + SMOTE and class-weighted Random Forest.</p>
+        <p><strong>04 · Evaluate</strong> — precision, recall, F1-score, average precision, ROC-AUC and confusion matrices.</p>
+        <p><strong>05 · Interpret</strong> — false negatives, false positives and operational trade-offs.</p>
       </div>
-    </section>
-    <section>
-      <h2 class="section-title">Dataset and transparency</h2>
-      <div class="panel">
-        <p>The original notebook preview records 284,807 transactions and 31 columns, including Time, V1–V28, Amount and Class. The CSV dataset is not included in this repository and must be supplied separately.</p>
-        <p class="notice">Model results are generated when the notebook is run. No accuracy, performance score or production-readiness claim is published on this page without verified execution results.</p>
-      </div>
-    </section>
-    <section>
-      <h2 class="section-title">Responsible use</h2>
-      <p class="lead" style="font-size:15px">This project is for educational and analytical demonstration, not a production fraud-prevention service. Any real-world use would require independent validation, privacy and security controls, monitoring and governance.</p>
     </section>
   </main>
-  <footer><div class="wrap">© 2026 Ajith Francis Santhiyagu · <a href="https://github.com/Ajithf">GitHub</a> · <a href="https://ajithfrancissanthiyagu.netlify.app/">Portfolio</a></div></footer>
+  <footer><div class="wrap">© 2026 Ajith Francis Santhiyagu · <a href="https://github.com/Ajithf">GitHub</a> · <a href="https://ajithfrancissanthiyagu.netlify.app/">Main portfolio</a></div></footer>
 </body>
 </html>

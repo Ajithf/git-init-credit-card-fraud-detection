@@ -71,7 +71,9 @@
       <div class="panel">
         <p><strong>Data preparation:</strong> exact duplicate rows removed before the split; no missing values found.</p>
         <p><strong>Leakage control:</strong> SMOTE is applied only inside the Logistic Regression training pipeline. Random Forest uses class weighting, not SMOTE. Both models share the same untouched test set.</p>
-        <p><strong>Verification:</strong> the professional notebook code uses split-before-SMOTE methodology, but its repository copy has no saved execution outputs. Reproduce the metrics on the authorised CSV before treating them as verified.</p>\n        <p><strong>Legacy notebook warning:</strong> the older exploratory notebook scales the complete dataset before splitting and applies SMOTE before a later train/test split. Results from that experiment are affected by data leakage and are not unbiased holdout evidence.</p>\n        <p><strong>Limitations:</strong> the reported baselines are from one random split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
+        <p><strong>Verification:</strong> the professional notebook code uses split-before-SMOTE methodology, but its repository copy has no saved execution outputs. Reproduce the metrics on the authorised CSV before treating them as verified.</p>
+        <p><strong>Legacy notebook warning:</strong> the older exploratory notebook scales the complete dataset before splitting and applies SMOTE before a later train/test split. Results from that experiment are affected by data leakage and are not unbiased holdout evidence.</p>
+        <p><strong>Limitations:</strong> the reported baselines are from one random split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
         <p class="notice">This is an educational analytical project, not a production fraud-prevention service. Predictions should not be used as the sole basis for financial decisions.</p>
       </div>
     </section>

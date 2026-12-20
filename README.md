@@ -52,6 +52,10 @@ Treat these numbers as previously reported baselines pending reproduction. The s
 - The untouched test set retains the natural class distribution.
 - Metrics include precision, recall, F1-score, average precision, ROC-AUC and confusion-matrix counts.
 
+## Reproducibility checklist
+
+Follow [REAL_DATA_REPRODUCTION.md](REAL_DATA_REPRODUCTION.md) for the dataset schema, clean-environment setup, expected outputs and metric comparison steps.
+
 ## Run the professional notebook
 
 1. Open the professional notebook in Google Colab or Jupyter.

@@ -63,7 +63,11 @@ Follow [REAL_DATA_REPRODUCTION.md](REAL_DATA_REPRODUCTION.md) for the dataset sc
 3. Install dependencies using pip install -r requirements.txt.
 4. Run the cells from top to bottom. Save the outputs and compare your reproduced results with the historical figures in this report. Differences may occur with changed data or library versions. The professional notebook in Git currently has no saved outputs.
 
-## Exploratory notebook warning\n\nThe older `Credit_card.ipynb` is retained as exploratory history. Its code scales the full feature matrix before splitting and applies SMOTE to the full dataset before a later train/test split. This exposes the evaluation data to preprocessing/resampling and makes those experiments unsuitable as unbiased holdout results. Use the professional notebook for the documented split-before-resampling methodology.\n\n## Responsible use and limitations
+## Exploratory notebook warning
+
+The older `Credit_card.ipynb` is retained as exploratory history. Its code scales the full feature matrix before splitting and applies SMOTE to the full dataset before a later train/test split. This exposes the evaluation data to preprocessing/resampling and makes those experiments unsuitable as unbiased holdout results. Use the professional notebook for the documented split-before-resampling methodology.
+
+## Responsible use and limitations
 
 This is an educational analytical project, not a production fraud-prevention system. The evaluation uses one random stratified split, not temporal validation. Further work should include cross-validation, threshold selection on validation data, calibration, cost-sensitive evaluation, robustness checks, monitoring and model governance. Predictions should not be used as the sole basis for financial decisions.
 

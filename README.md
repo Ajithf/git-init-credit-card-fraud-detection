@@ -15,7 +15,7 @@ A reproducible machine-learning study of credit-card transaction fraud detection
 
 - [Live project website](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)
 - [Architecture and evaluation workflow](ARCHITECTURE.md)
-- [Professional notebook with measured results](Credit_Card_Fraud_Detection_Professional.ipynb)
+- [Professional methodology notebook (outputs pending reproduction)](Credit_Card_Fraud_Detection_Professional.ipynb)
 - [Full model evaluation report](MODEL_EVALUATION_RESULTS.md)
 - [Model evaluation results (CSV)](model_evaluation_results.csv)
 - [Original exploratory notebook](Credit_card.ipynb)
@@ -26,9 +26,9 @@ The supplied dataset contains **284,807 rows and 31 columns** (Time, V1–V28, A
 
 The CSV is intentionally not committed to this public repository. Use a dataset copy you are authorised to access and keep it local.
 
-## Measured holdout results
+## Previously reported holdout baseline results (reproduction pending)
 
-The models were evaluated on the same stratified 80/20 holdout split after duplicate removal (random state 42). The test set contained 56,746 transactions, including 95 fraud cases.
+The project report records these figures for a stratified 80/20 holdout split after duplicate removal (random state 42). The test set is reported as 56,746 transactions, including 95 fraud cases. **Verification status:** the professional notebook currently contains no saved execution outputs, and the dataset CSV is not included in this repository. These are reported historical figures, not independently reproduced results in this audit. Re-run the notebook with the authorised source dataset before using them as verified performance claims.
 
 | Model | Accuracy | Precision | Recall | F1-score | Average precision | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ The models were evaluated on the same stratified 80/20 holdout split after dupli
 
 **Interpretation:** Logistic Regression identified more fraud cases (higher recall) but generated many more false positives. The class-weighted Random Forest had higher precision and average precision on this split, but missed more fraud cases. The right operating point depends on the cost of missed fraud and the capacity to review alerts.
 
-These are measured baseline results from one holdout split, not production validation or a guarantee of future performance. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) for the full audit, methodology and limitations.
+Treat these numbers as previously reported baselines pending reproduction. The separate legacy exploratory notebook contains an experiment that fits scaling to the full dataset and applies SMOTE before a subsequent train/test split; those outputs are affected by data leakage and must not be used as unbiased evaluation evidence. The professional notebook's code uses the correct split-before-SMOTE design, but requires a fresh run. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for the evidence review.
 
 ## Methodology
 
@@ -57,9 +57,9 @@ These are measured baseline results from one holdout split, not production valid
 1. Open the professional notebook in Google Colab or Jupyter.
 2. Place creditcard.csv beside the notebook, in data/creditcard.csv, or at /content/creditcard.csv in Colab.
 3. Install dependencies using pip install -r requirements.txt.
-4. Run the cells from top to bottom and compare your results with the report. Differences may occur with changed data or library versions.
+4. Run the cells from top to bottom. Save the outputs and compare your reproduced results with the historical figures in this report. Differences may occur with changed data or library versions. The professional notebook in Git currently has no saved outputs.
 
-## Responsible use and limitations
+## Exploratory notebook warning\n\nThe older `Credit_card.ipynb` is retained as exploratory history. Its code scales the full feature matrix before splitting and applies SMOTE to the full dataset before a later train/test split. This exposes the evaluation data to preprocessing/resampling and makes those experiments unsuitable as unbiased holdout results. Use the professional notebook for the documented split-before-resampling methodology.\n\n## Responsible use and limitations
 
 This is an educational analytical project, not a production fraud-prevention system. The evaluation uses one random stratified split, not temporal validation. Further work should include cross-validation, threshold selection on validation data, calibration, cost-sensitive evaluation, robustness checks, monitoring and model governance. Predictions should not be used as the sole basis for financial decisions.
 

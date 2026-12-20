@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Credit Card Fraud Detection by Ajith Francis Santhiyagu. An educational machine-learning study with measured holdout results, imbalanced classification and transparent methodology.">
+  <meta name="description" content="Credit Card Fraud Detection by Ajith Francis Santhiyagu. An educational machine-learning study of imbalanced classification, methodology and transparent validation status.">
   <meta name="author" content="Ajith Francis Santhiyagu">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
-  <meta property="og:description" content="Measured model evaluation on a stratified holdout set, with transparent fraud detection methodology and limitations.">
+  <meta property="og:description" content="Fraud detection methodology and transparent reporting of historical baseline results pending reproduction.">
   <meta property="og:url" content="https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
@@ -52,9 +52,9 @@
       <article class="card"><h2>Models compared</h2><p>Logistic Regression with training-only SMOTE and a class-weighted Random Forest.</p></article>
     </div>
     <section>
-      <h2 class="section-title">Measured holdout results</h2>
+      <h2 class="section-title">Previously reported holdout results</h2>
       <div class="panel">
-        <p>Evaluation on the supplied dataset after duplicate removal; random state 42. The test set contained 56,746 transactions, including 95 fraud cases.</p>
+        <p>The following figures are reported in the project materials for a stratified holdout split (random state 42). <strong>Verification status:</strong> the professional notebook currently has no saved execution outputs and the source dataset is not in this repository. Treat these as historical reported baselines until the notebook is rerun on the authorised dataset.</p>
         <table>
           <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Avg. precision</th><th>ROC-AUC</th></tr></thead>
           <tbody>
@@ -62,16 +62,16 @@
             <tr><td>Random Forest (class-weighted)</td><td>99.95%</td><td>95.83%</td><td>72.63%</td><td>82.63%</td><td>0.8106</td><td>0.9338</td></tr>
           </tbody>
         </table>
-        <p><strong>Interpretation:</strong> Logistic Regression found more fraud cases but generated many false alerts. Random Forest was more precise but missed more fraud cases. The appropriate model depends on the cost of missed fraud versus manual review.</p>
+        <p><strong>Reported interpretation:</strong> Logistic Regression found more fraud cases but generated many false alerts. Random Forest was more precise but missed more fraud cases. The appropriate model depends on the cost of missed fraud versus manual review.</p>
         <p><a href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/MODEL_EVALUATION_RESULTS.md">Full dataset audit, confusion matrices and limitations ↗</a></p>
       </div>
     </section>
     <section>
-      <h2 class="section-title">Methodology and transparency</h2>
+      <h2 class="section-title">Methodology, verification and transparency</h2>
       <div class="panel">
         <p><strong>Data preparation:</strong> exact duplicate rows removed before the split; no missing values found.</p>
         <p><strong>Leakage control:</strong> SMOTE is applied only inside the Logistic Regression training pipeline. Random Forest uses class weighting, not SMOTE. Both models share the same untouched test set.</p>
-        <p><strong>Limitations:</strong> these are baseline results from one random holdout split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
+        <p><strong>Verification:</strong> the professional notebook code uses split-before-SMOTE methodology, but its repository copy has no saved execution outputs. Reproduce the metrics on the authorised CSV before treating them as verified.</p>\n        <p><strong>Legacy notebook warning:</strong> the older exploratory notebook scales the complete dataset before splitting and applies SMOTE before a later train/test split. Results from that experiment are affected by data leakage and are not unbiased holdout evidence.</p>\n        <p><strong>Limitations:</strong> the reported baselines are from one random split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
         <p class="notice">This is an educational analytical project, not a production fraud-prevention service. Predictions should not be used as the sole basis for financial decisions.</p>
       </div>
     </section>

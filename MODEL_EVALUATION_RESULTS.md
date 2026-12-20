@@ -1,4 +1,6 @@
-# Model Evaluation Results
+# Previously Reported Model Evaluation Results
+
+> **Verification status — 20 December 2026:** The numerical results below were already published in the project materials, but the professional notebook in this repository currently has no saved execution outputs and the source CSV is not committed. They are recorded here as historical reported results, not independently reproduced results from this audit. Re-run with the authorised dataset before claiming them as verified.
 
 **Dataset:** user-provided `creditcard.csv`  
 **Evaluation date:** 5 December 2026  
@@ -21,7 +23,7 @@
 | Test rows | 56,746 |
 | Fraud cases in test set | 95 |
 
-## Holdout results
+## Previously reported holdout results (reproduction pending)
 
 | Model | Accuracy | Precision | Recall | F1-score | Average precision | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,6 +45,13 @@ The preferred operating point depends on the relative cost of missed fraud and f
 
 ## Method and limitations
 
+The professional notebook's current code separates the data before applying SMOTE inside the Logistic Regression training pipeline. However, its current GitHub copy has five code cells and zero saved outputs, so the numerical table above cannot be verified from notebook outputs in the repository at present.
+
 The stratified test set was not resampled. SMOTE was applied only inside the Logistic Regression training pipeline. The Random Forest used `class_weight="balanced_subsample"` on the original imbalanced training data; it did **not** use SMOTE. Both models were evaluated on the same untouched holdout split.
 
 These are baseline results from one random stratified split, not proof of production readiness. Further work should include cross-validation, threshold selection on validation data, temporal validation, calibration, cost-based evaluation and monitoring. Removing exact duplicates reduces identical-record overlap but does not establish that the data is free from every possible form of leakage.
+
+
+## Legacy exploratory notebook — leakage warning
+
+The separate `Credit_card.ipynb` contains an earlier experiment that scales the entire feature matrix before splitting. It also applies SMOTE to the full dataset and only then creates a train/test split of the resampled data. This allows information derived from future test observations into preprocessing/resampling and produces an artificial test distribution. Results from those cells must not be treated as unbiased holdout estimates. The reported table above is associated with the later professional workflow in the written report, but still requires an actual fresh run because its notebook has no saved outputs.

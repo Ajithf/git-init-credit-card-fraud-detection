@@ -66,7 +66,7 @@ jobs:
           assert notebook.exists(), "Professional notebook is missing"
           nb = json.loads(notebook.read_text(encoding="utf-8"))
           assert nb.get("nbformat") == 4, "Unexpected notebook format"
-          markdown = "\\n".join("".join(cell.get("source", [])) for cell in nb.get("cells", []) if cell.get("cell_type") == "markdown")
+          markdown = "\n".join("".join(cell.get("source", [])) for cell in nb.get("cells", []) if cell.get("cell_type") == "markdown")
           assert "reproduction pending" in markdown.lower(), "Notebook must disclose pending real-data reproduction"
           assert Path("MODEL_EVALUATION_RESULTS.md").exists(), "Evaluation report is missing"
           assert Path("model_evaluation_results.csv").exists(), "Measured metrics CSV is missing"

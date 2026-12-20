@@ -20,7 +20,7 @@ Do not commit the CSV unless its licence permits public redistribution.
 ```bash
 python -m venv .venv
 # Windows PowerShell:
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 # macOS/Linux:
 # source .venv/bin/activate
 

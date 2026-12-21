@@ -30,7 +30,6 @@ def engineer_and_select_features(
     X_train: pd.DataFrame,
     y_train: pd.Series,
     X_test: pd.DataFrame,
-    *,
 ) -> FeatureSelectionResult:
     """Fit scaling and ANOVA F-score feature selection on training rows only."""
     if list(X_train.columns) != list(X_test.columns):

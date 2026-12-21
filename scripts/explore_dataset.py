@@ -24,8 +24,12 @@ def explore_dataset(csv_path: Path, output_dir: Path) -> None:
     missing = [column for column in EXPECTED_COLUMNS if column not in data.columns]
     if missing:
         raise ValueError(f"Dataset is missing required columns: {missing}")
-    if data["Class"].isna().any() or not set(data["Class"].unique()).issubset({0, 1}):
-        raise ValueError("Class must contain non-missing binary values 0 and 1.")
+    if data["Class"].isna().any() or set(data["Class"].unique()) != {0, 1}:
+        raise ValueError("Class must contain both non-missing binary values 0 and 1.")
+    if data[EXPECTED_COLUMNS].select_dtypes(exclude="number").shape[1]:
+        raise TypeError("All expected dataset columns must be numeric.")
+    if not __import__("numpy").isfinite(data[EXPECTED_COLUMNS].to_numpy()).all():
+        raise ValueError("Dataset contains infinite or non-finite values.")
 
     duplicate_count = int(data.duplicated().sum())
     data = data.drop_duplicates().copy()

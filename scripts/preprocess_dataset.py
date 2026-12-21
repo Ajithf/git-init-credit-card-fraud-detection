@@ -11,6 +11,7 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
@@ -61,7 +62,7 @@ def load_and_clean(csv_path: Path) -> tuple[pd.DataFrame, int, int]:
     feature_values = data.drop(columns="Class").to_numpy()
     if not pd.notna(feature_values).all():
         raise ValueError("Feature matrix contains non-finite or missing values.")
-    if not __import__("numpy").isfinite(feature_values).all():
+    if not np.isfinite(feature_values).all():
         raise ValueError("Feature matrix contains infinite values.")
 
     original_rows = len(data)

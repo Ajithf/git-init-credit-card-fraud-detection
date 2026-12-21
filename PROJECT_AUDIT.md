@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection — Project Audit
 
-> **Follow-up — 21 December 2026:** The dataset audit and both class-weighted baselines were executed successfully; the Random Forest matched the previously reported metrics. See [real-data evidence](results/README.md). The original SMOTE notebook remains pending. The feature-selection syntax error was corrected and automated Python tests were added. The following is the preserved 20 December audit.
+> **Final reproduction follow-up — 21 December 2026:** Both original professional notebook models ran successfully on the uploaded dataset, whose SHA-256 also matches the upstream Kaggle Worldline/ULB CSV. All five code cells completed and matching metrics, confusion matrices and stored aggregate outputs are available. See [reproduction evidence](results/NOTEBOOK_REPRODUCTION.md). The rest of this document is the preserved 20 December audit and describes the earlier state, not the current status.
 
 **Repository:** [Ajithf/git-init-credit-card-fraud-detection](https://github.com/Ajithf/git-init-credit-card-fraud-detection)  
 **Portfolio author shown in repository:** Ajith Francis Santhiyagu  

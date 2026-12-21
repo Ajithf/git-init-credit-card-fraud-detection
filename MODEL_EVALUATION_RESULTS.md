@@ -1,8 +1,6 @@
-# Previously Reported Model Evaluation Results
+# Reproduced Model Evaluation Results
 
-> **Update — 21 December 2026:** The class-weighted Random Forest was reproduced on the uploaded CSV with matching rounded scores and confusion matrix. A separate class-weighted Logistic Regression also ran successfully. See the [new real-data results](results/README.md); the historical SMOTE result remains unverified.
-
-> **Verification status — 20 December 2026:** The numerical results below were already published in the project materials, but the professional notebook in this repository currently has no saved execution outputs and the source CSV is not committed. They are recorded here as historical reported results, not independently reproduced results from this audit. Re-run with the authorised dataset before claiming them as verified.
+> **Verification update — 21 December 2026:** All five professional notebook code cells were executed sequentially in Python using the uploaded original dataset. Both Logistic Regression + SMOTE and Random Forest reproduced the earlier rounded metrics and confusion matrices. The repository now includes saved aggregate outputs and [exact run evidence](results/NOTEBOOK_REPRODUCTION.md). The original 5 December report is retained below for comparison.
 
 **Dataset:** user-provided `creditcard.csv`  
 **Evaluation date:** 5 December 2026  
@@ -25,7 +23,7 @@
 | Test rows | 56,746 |
 | Fraud cases in test set | 95 |
 
-## Previously reported holdout results (reproduction pending)
+## Reported holdout results (reproduced)
 
 | Model | Accuracy | Precision | Recall | F1-score | Average precision | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -47,7 +45,7 @@ The preferred operating point depends on the relative cost of missed fraud and f
 
 ## Method and limitations
 
-The professional notebook's current code separates the data before applying SMOTE inside the Logistic Regression training pipeline. However, its current GitHub copy has five code cells and zero saved outputs, so the numerical table above cannot be verified from notebook outputs in the repository at present.
+The professional notebook's current code separates the data before applying SMOTE inside the Logistic Regression training pipeline. However, all five code cells have now been executed and aggregate outputs are saved in the repository.
 
 The stratified test set was not resampled. SMOTE was applied only inside the Logistic Regression training pipeline. The Random Forest used `class_weight="balanced_subsample"` on the original imbalanced training data; it did **not** use SMOTE. Both models were evaluated on the same untouched holdout split.
 
@@ -56,4 +54,4 @@ These are baseline results from one random stratified split, not proof of produc
 
 ## Legacy exploratory notebook — leakage warning
 
-The separate `Credit_card.ipynb` contains an earlier experiment that scales the entire feature matrix before splitting. It also applies SMOTE to the full dataset and only then creates a train/test split of the resampled data. This allows information derived from future test observations into preprocessing/resampling and produces an artificial test distribution. Results from those cells must not be treated as unbiased holdout estimates. The reported table above is associated with the later professional workflow in the written report, but still requires an actual fresh run because its notebook has no saved outputs.
+The separate `Credit_card.ipynb` contains an earlier experiment that scales the entire feature matrix before splitting. It also applies SMOTE to the full dataset and only then creates a train/test split of the resampled data. This allows information derived from future test observations into preprocessing/resampling and produces an artificial test distribution. Results from those cells must not be treated as unbiased holdout estimates. The reported table above is associated with the later professional workflow in the written report, and the fresh professional notebook run corroborates those figures.

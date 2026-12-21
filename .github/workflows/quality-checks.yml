@@ -67,7 +67,16 @@ jobs:
           nb = json.loads(notebook.read_text(encoding="utf-8"))
           assert nb.get("nbformat") == 4, "Unexpected notebook format"
           markdown = "\n".join("".join(cell.get("source", [])) for cell in nb.get("cells", []) if cell.get("cell_type") == "markdown")
-          assert "reproduction pending" in markdown.lower(), "Notebook must disclose pending real-data reproduction"
+          assert "executed aggregate outputs" in markdown.lower(), "Notebook must disclose execution evidence"
+          code_cells = [cell for cell in nb.get("cells", []) if cell.get("cell_type") == "code"]
+          assert len(code_cells) == 5
+          assert all(cell.get("execution_count") and cell.get("outputs") for cell in code_cells)
+          assert not any(o.get("output_type") == "error" for cell in code_cells for o in cell["outputs"])
+          import csv
+          with Path("results/notebook_metrics.csv").open() as handle:
+              measured = list(csv.DictReader(handle))
+          assert len(measured) == 2
+          assert [(int(r["TN"]), int(r["FP"]), int(r["FN"]), int(r["TP"])) for r in measured] == [(55169, 1482, 12, 83), (56648, 3, 26, 69)]
           assert Path("MODEL_EVALUATION_RESULTS.md").exists(), "Evaluation report is missing"
           assert Path("model_evaluation_results.csv").exists(), "Measured metrics CSV is missing"
           metrics = Path("model_evaluation_results.csv").read_text(encoding="utf-8")

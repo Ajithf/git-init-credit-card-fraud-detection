@@ -1,0 +1,20 @@
+{
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "rows": 284807,
+  "clean_rows": 283726,
+  "train_rows": 226980,
+  "test_rows": 56746,
+  "test_fraud": 95,
+  "seed": 42,
+  "test_size": 0.2,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.8.0",
+  "imbalanced_learn": "0.14.1",
+  "sklearn_compat": "0.1.7",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "seaborn": "0.13.2",
+  "execution_method": "Sequential execution of notebook source cells in Python"
+}

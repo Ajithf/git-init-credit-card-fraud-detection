@@ -15,7 +15,7 @@ A reproducible machine-learning study of credit-card transaction fraud detection
 
 - [Live project website](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)
 - [Architecture and evaluation workflow](ARCHITECTURE.md)
-- [Professional methodology notebook (outputs pending reproduction)](Credit_Card_Fraud_Detection_Professional.ipynb)
+- [Professional methodology notebook (executed outputs)](Credit_Card_Fraud_Detection_Professional.ipynb)
 - [Full model evaluation report](MODEL_EVALUATION_RESULTS.md)
 - [Model evaluation results (CSV)](model_evaluation_results.csv)
 - [Original exploratory notebook](Credit_card.ipynb)
@@ -24,7 +24,7 @@ A reproducible machine-learning study of credit-card transaction fraud detection
 
 The supplied dataset contains **284,807 rows and 31 columns** (Time, V1–V28, Amount, Class). It contains 492 fraud rows and 284,315 legitimate rows before cleaning, no missing values, and 1,081 exact duplicate rows. Exact duplicates were removed before the stratified split, leaving 283,726 rows: 473 fraud and 283,253 legitimate transactions.
 
-The CSV is intentionally not committed to this public repository. Use a dataset copy you are authorised to access and keep it local.
+The supplied CSV is byte-for-byte identical (SHA-256) to the [Worldline / ULB dataset published on Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), which lists Open Database / Database Contents licensing. The CSV is intentionally not committed. Obtain it from the source under its terms and keep it local. See [dataset provenance](results/NOTEBOOK_REPRODUCTION.md).
 
 ## Verified baseline run — 21 December 2026
 
@@ -35,7 +35,7 @@ An AI-assisted maintenance run on the uploaded CSV evaluated two class-weighted 
 | Logistic Regression (class-weighted) | 5.64% | 87.37% | 10.59% | 0.6719 | 0.9657 |
 | Random Forest (class-weighted) | 95.83% | 72.63% | 82.63% | 0.8106 | 0.9338 |
 
-Random Forest matches the historical rounded metrics and confusion matrix. The class-weighted Logistic Regression is a new alternative to SMOTE; the historical SMOTE result remains pending reproduction.
+Random Forest matches the historical rounded metrics and confusion matrix. The class-weighted Logistic Regression is a new alternative to SMOTE; the historical SMOTE result was also reproduced in the original professional notebook workflow below.
 
 ### Quick start (Python 3.12)
 
@@ -48,9 +48,9 @@ python -m unittest discover -s tests -v
 
 Place an authorised CSV under `data/`. Source data and generated outputs are excluded from Git. The workflow also includes descriptive EDA (`scripts/explore_dataset.py`) and a separate train-only feature-selection experiment (`scripts/feature_engineering.py`), neither used to select the fixed baseline models.
 
-## Historical notebook baseline results (SMOTE rerun pending)
+## Original notebook baseline results — reproduced on 21 December 2026
 
-The project report records these figures for a stratified 80/20 holdout split after duplicate removal (random state 42). The test set is reported as 56,746 transactions, including 95 fraud cases. **Verification status:** the professional notebook currently contains no saved execution outputs, and the dataset CSV is not included in this repository. These are historical figures; Random Forest has since been reproduced by the separate script above. The original SMOTE notebook is still awaiting execution.
+Both original baseline models were freshly executed on the checksum-verified source CSV. All five code cells completed, and every rounded historical metric and confusion matrix count matched. The [executed notebook](Credit_Card_Fraud_Detection_Professional.ipynb), [exact metrics](results/notebook_metrics.csv), and [run evidence](results/NOTEBOOK_REPRODUCTION.md) contain the outputs.
 
 | Model | Accuracy | Precision | Recall | F1-score | Average precision | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ The project report records these figures for a stratified 80/20 holdout split af
 
 **Interpretation:** Logistic Regression identified more fraud cases (higher recall) but generated many more false positives. The class-weighted Random Forest had higher precision and average precision on this split, but missed more fraud cases. The right operating point depends on the cost of missed fraud and the capacity to review alerts.
 
-Treat the SMOTE figures as previously reported, pending reproduction; the Random Forest result is corroborated by the real-data script. The separate legacy exploratory notebook contains an experiment that fits scaling to the full dataset and applies SMOTE before a subsequent train/test split; those outputs are affected by data leakage and must not be used as unbiased evaluation evidence. The professional notebook's code uses the correct split-before-SMOTE design, but requires a fresh run. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for the evidence review.
+Both original results were reproduced; the separate class-weighted baseline script also corroborates Random Forest. The separate legacy exploratory notebook contains an experiment that fits scaling to the full dataset and applies SMOTE before a subsequent train/test split; those outputs are affected by data leakage and must not be used as unbiased evaluation evidence. The professional notebook's code uses the correct split-before-SMOTE design, and has now been executed successfully. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for the evidence review.
 
 ## Methodology
 
@@ -82,8 +82,17 @@ Follow [REAL_DATA_REPRODUCTION.md](REAL_DATA_REPRODUCTION.md) for the dataset sc
 
 1. Open the professional notebook in Google Colab or Jupyter.
 2. Place creditcard.csv beside the notebook, in data/creditcard.csv, or at /content/creditcard.csv in Colab.
-3. Install dependencies using pip install -r requirements.txt.
-4. Run the cells from top to bottom. Save the outputs and compare your reproduced results with the historical figures in this report. Differences may occur with changed data or library versions. The professional notebook in Git currently has no saved outputs.
+3. Install dependencies using `python -m pip install -r requirements-notebook.txt`.
+4. Run the cells from top to bottom. Save the outputs and compare your reproduced results with the historical figures in this report. Differences may occur with changed data or library versions. The committed professional notebook contains actual aggregate outputs; raw rows are intentionally omitted.
+
+### Run directly without opening Jupyter
+
+```bash
+python -m pip install -r requirements-notebook.txt
+python scripts/run_professional_notebook.py
+```
+
+This executes the maintained notebook source sequentially and saves the executed notebook, exact metric CSV, figures and run metadata under `outputs/notebook_reproduction/`.
 
 ## Exploratory notebook warning
 

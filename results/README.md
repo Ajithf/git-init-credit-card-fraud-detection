@@ -1,6 +1,8 @@
 # Real-data baseline results — 21 December 2026
 
-The portfolio maintenance run (AI-assisted) executed `scripts/train_models.py` against the uploaded `creditcard(1).csv`. The source CSV is kept private; these files contain aggregate results and reproducibility metadata only. The file digest identifies the exact input, but its upstream licence/source still needs confirmation.
+The portfolio maintenance run (AI-assisted) executed `scripts/train_models.py` against the uploaded `creditcard(1).csv`. The source CSV is kept private; these files contain aggregate results and reproducibility metadata only. The source file checksum matches the official [Worldline / ULB Kaggle release](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud).
+
+> **Full original notebook reproduction:** both Logistic Regression + SMOTE and Random Forest matched their reported results. See [verified notebook outputs and provenance](NOTEBOOK_REPRODUCTION.md). This page documents the separate class-weighted comparison.
 
 ## Dataset and split
 
@@ -34,7 +36,7 @@ Compare `outputs/baselines/metrics.csv` and `run_metadata.json` with the committ
 
 ## Limits
 
-This is a fixed, single, previously examined stratified holdout split, not a prospectively independent or temporal validation. Exact-row deduplication and disjoint indices reduce leakage risk but do not prove its absence. The original SMOTE notebook has not been re-executed. Cross-validation, training-only hyperparameter selection, calibration, cost-sensitive threshold selection and temporal validation remain future work.
+This is a fixed, single, previously examined stratified holdout split, not a prospectively independent or temporal validation. Exact-row deduplication and disjoint indices reduce leakage risk but do not prove its absence. The original SMOTE notebook was subsequently re-executed successfully; see [notebook reproduction](NOTEBOOK_REPRODUCTION.md). Cross-validation, training-only hyperparameter selection, calibration, cost-sensitive threshold selection and temporal validation remain future work.
 
 ## Descriptive exploratory analysis
 

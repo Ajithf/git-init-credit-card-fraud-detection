@@ -10,10 +10,8 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from sklearn.feature_selection import SelectFromModel
-from sklearn.linear_model import LogisticRegression
+from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.preprocessing import StandardScaler
 
 from preprocess_dataset import prepare_dataset
@@ -25,7 +23,7 @@ class FeatureSelectionResult:
     X_test_selected: pd.DataFrame
     selected_features: list[str]
     scaler: StandardScaler
-    selector: SelectFromModel
+    selector: SelectKBest
 
 
 def engineer_and_select_features(
@@ -47,15 +45,10 @@ def engineer_and_select_features(
     train_scaled = scaler.fit_transform(X_train)
     test_scaled = scaler.transform(X_test)
 
-    selector_model = LogisticRegression(
-        penalty="l1",
-        solver="liblinear",
-        class_weight="balanced",
-        C=0.1,
-        max_iter=3000,
-        random_state=random_state,
-    )
-    selector = SelectFromModel(selector_model, threshold="median")
+    # Univariate ANOVA F-score selection is deterministic and fast for this
+    # wide-but-small tabular dataset. It is fitted only on the training split.
+    k = min(15, X_train.shape[1])
+    selector = SelectKBest(score_func=f_classif, k=k)
     train_selected = selector.fit_transform(train_scaled, y_train)
     test_selected = selector.transform(test_scaled)
 

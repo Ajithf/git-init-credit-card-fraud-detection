@@ -1,6 +1,6 @@
 """Scale features and select informative variables using training data only.
 
-This is a training-only feature selection experiment. The test partition is
+This is a training-only feature selection experiment using ANOVA F-scores. The test partition is
 transformed with already-fitted objects and is never used to fit the scaler or
 selector. No resampling is performed here.
 """
@@ -31,9 +31,8 @@ def engineer_and_select_features(
     y_train: pd.Series,
     X_test: pd.DataFrame,
     *,
-    random_state: int = 42,
 ) -> FeatureSelectionResult:
-    """Fit scaling and L1-based feature selection on training rows only."""
+    """Fit scaling and ANOVA F-score feature selection on training rows only."""
     if list(X_train.columns) != list(X_test.columns):
         raise ValueError("Training and testing feature columns must match in the same order.")
     if X_train.empty or X_test.empty:
@@ -77,7 +76,7 @@ def main() -> None:
 
     split = prepare_dataset(args.data, random_state=args.random_state)
     result = engineer_and_select_features(
-        split.X_train, split.y_train, split.X_test, random_state=args.random_state
+        split.X_train, split.y_train, split.X_test
     )
 
     print("FEATURE ENGINEERING AND SELECTION")

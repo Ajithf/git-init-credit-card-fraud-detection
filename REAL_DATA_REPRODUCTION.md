@@ -1,9 +1,9 @@
 # Credit Card Fraud Detection — Reproduction Guide
 
 **Project owner:** Ajith Francis Santhiyagu  
-**Last updated:** 20 December 2026
+**Last updated:** 21 December 2026
 
-The professional notebook is designed to split before resampling. Its code has not yet been executed in the repository because the source CSV is not committed or attached to this conversation.
+The professional notebook is designed to split before resampling and still has no saved outputs. A separate class-weighted baseline script was successfully run on the uploaded CSV. See [real-data evidence](results/README.md) for the confirmed Random Forest reproduction and new Logistic Regression variant. The source CSV remains private.
 
 ## 1. Required dataset
 
@@ -15,7 +15,17 @@ Expected columns: `Time`, `V1` through `V28`, `Amount`, and binary target `Class
 
 Do not commit the CSV unless its licence permits public redistribution.
 
-## 2. Environment
+## 2. Verified script path
+
+```bash
+python -m pip install -r requirements-baselines.txt
+python scripts/train_models.py --data data/creditcard.csv
+python -m unittest discover -s tests -v
+```
+
+Python 3.12 and the pinned baseline dependencies are recommended. Outputs go to `outputs/baselines/`; compare them against [results](results/README.md). The notebook-specific SMOTE workflow is described separately below.
+
+## 3. Notebook environment
 
 ```bash
 python -m venv .venv
@@ -30,7 +40,7 @@ pip install -r requirements.txt
 
 Open `Credit_Card_Fraud_Detection_Professional.ipynb` in Jupyter or Google Colab and run it from top to bottom.
 
-## 3. Required evidence to save
+## 4. Required evidence to save
 
 The notebook should produce and retain:
 - Original and cleaned row counts, missing-value count, duplicate count and class distribution.
@@ -41,10 +51,10 @@ The notebook should produce and retain:
 
 Compare the reproduced results against `model_evaluation_results.csv`. If they differ, investigate the dataset version, duplicate handling, split seed, package versions and model parameters. Do not adjust the new results to force a match.
 
-## 4. Leakage warning
+## 5. Leakage warning
 
 Do not use the older `Credit_card.ipynb` results as unbiased holdout performance. That notebook scales the full feature matrix before splitting and applies SMOTE before the later split. Use the professional notebook, where the split occurs first and SMOTE is confined to the Logistic Regression training pipeline.
 
-## 5. What a successful rerun proves
+## 6. What a successful rerun proves
 
 A clean run on the authorised source CSV supports reproducibility of this educational baseline on that dataset and split. It does not prove production readiness. Further work would include temporal validation, cross-validation, threshold selection on validation data, calibration, cost-based evaluation and monitoring.

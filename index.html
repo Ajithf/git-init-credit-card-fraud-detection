@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
-  <meta property="og:description" content="Fraud detection methodology and transparent reporting of historical baseline results pending reproduction.">
+  <meta property="og:description" content="Fraud detection methodology and reproducible real-data baseline results and transparent reporting.">
   <meta property="og:url" content="https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Credit Card Fraud Detection | Ajith Francis Santhiyagu">
@@ -49,29 +49,29 @@
     <div class="grid">
       <article class="card"><h2>Dataset audit</h2><p>284,807 original rows · 1,081 exact duplicates removed · no missing values.</p></article>
       <article class="card"><h2>Evaluation design</h2><p>Stratified 80/20 holdout split. Test data retains its original class distribution.</p></article>
-      <article class="card"><h2>Models compared</h2><p>Logistic Regression with training-only SMOTE and a class-weighted Random Forest.</p></article>
+      <article class="card"><h2>Models compared</h2><p>Class-weighted Logistic Regression and Random Forest evaluated on the supplied dataset.</p></article>
     </div>
     <section>
-      <h2 class="section-title">Previously reported holdout results</h2>
+      <h2 class="section-title">Real-data baseline results · 21 December 2026</h2>
       <div class="panel">
-        <p>The following figures are reported in the project materials for a stratified holdout split (random state 42). <strong>Verification status:</strong> the professional notebook currently has no saved execution outputs and the source dataset is not in this repository. Treat these as historical reported baselines until the notebook is rerun on the authorised dataset.</p>
+        <p>The supplementary script was run on the supplied CSV using a stratified holdout (seed 42; 95 fraud cases). Random Forest matched the previously reported rounded scores. The new class-weighted Logistic Regression is separate from the historical SMOTE experiment.</p>
         <table>
           <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Avg. precision</th><th>ROC-AUC</th></tr></thead>
           <tbody>
-            <tr><td>Logistic Regression + SMOTE</td><td>97.37%</td><td>5.30%</td><td>87.37%</td><td>10.00%</td><td>0.6750</td><td>0.9626</td></tr>
+            <tr><td>Logistic Regression (class-weighted)</td><td>97.53%</td><td>5.64%</td><td>87.37%</td><td>10.59%</td><td>0.6719</td><td>0.9657</td></tr>
             <tr><td>Random Forest (class-weighted)</td><td>99.95%</td><td>95.83%</td><td>72.63%</td><td>82.63%</td><td>0.8106</td><td>0.9338</td></tr>
           </tbody>
         </table>
-        <p><strong>Reported interpretation:</strong> Logistic Regression found more fraud cases but generated many false alerts. Random Forest was more precise but missed more fraud cases. The appropriate model depends on the cost of missed fraud versus manual review.</p>
-        <p><a href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/MODEL_EVALUATION_RESULTS.md">Full dataset audit, confusion matrices and limitations ↗</a></p>
+        <p><strong>Baseline interpretation:</strong> Logistic Regression found more fraud cases but generated many false alerts. Random Forest was more precise but missed more fraud cases. The appropriate model depends on the cost of missed fraud versus manual review.</p>
+        <p><a href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/MODEL_EVALUATION_RESULTS.md">Historical evaluation report ↗</a></p>
       </div>
     </section>
     <section>
       <h2 class="section-title">Methodology, verification and transparency</h2>
       <div class="panel">
         <p><strong>Data preparation:</strong> exact duplicate rows removed before the split; no missing values found.</p>
-        <p><strong>Leakage control:</strong> SMOTE is applied only inside the Logistic Regression training pipeline. Random Forest uses class weighting, not SMOTE. Both models share the same untouched test set.</p>
-        <p><strong>Verification:</strong> the professional notebook code uses split-before-SMOTE methodology, but its repository copy has no saved execution outputs. Reproduce the metrics on the authorised CSV before treating them as verified.</p>
+        <p><strong>Leakage control:</strong> Both new models use class weighting; Logistic Regression scaling is trained only on training data. The historical notebook uses SMOTE only in its Logistic Regression training pipeline. Both models share the same held-out test set.</p>
+        <p><strong>Verification:</strong> the class-weighted scripts ran successfully. The original SMOTE notebook still has no saved execution outputs. <a href="https://github.com/Ajithf/git-init-credit-card-fraud-detection/blob/main/results/README.md">Read the new metrics, run metadata and reproduction guide</a>.</p>
         <p><strong>Legacy notebook warning:</strong> the older exploratory notebook scales the complete dataset before splitting and applies SMOTE before a later train/test split. Results from that experiment are affected by data leakage and are not unbiased holdout evidence.</p>
         <p><strong>Limitations:</strong> the reported baselines are from one random split, not temporal validation or proof of production readiness. Further cross-validation, threshold tuning, calibration, cost-based evaluation and monitoring are required.</p>
         <p class="notice">This is an educational analytical project, not a production fraud-prevention service. Predictions should not be used as the sole basis for financial decisions.</p>
@@ -82,7 +82,7 @@
       <div class="panel">
         <p><strong>01 · Inspect</strong> — schema, missing values, duplicates and class distribution.</p>
         <p><strong>02 · Split</strong> — stratified train/test separation.</p>
-        <p><strong>03 · Train</strong> — Logistic Regression + SMOTE and class-weighted Random Forest.</p>
+        <p><strong>03 · Train</strong> — Class-weighted Logistic Regression and Random Forest.</p>
         <p><strong>04 · Evaluate</strong> — precision, recall, F1-score, average precision, ROC-AUC and confusion matrices.</p>
         <p><strong>05 · Interpret</strong> — false negatives, false positives and operational trade-offs.</p>
       </div>

@@ -87,3 +87,29 @@ jobs:
           assert 'rel="canonical"' in html, "Canonical URL is missing"
           print("Quality checks passed.")
           PY
+
+  python-tests:
+    name: Validate Python workflow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-baselines.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-baselines.txt
+      - name: Compile sources and professional notebook cells
+        run: |
+          python -m compileall -q scripts tests
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          notebook = json.loads(Path("Credit_Card_Fraud_Detection_Professional.ipynb").read_text())
+          for index, cell in enumerate(notebook["cells"]):
+              if cell["cell_type"] == "code":
+                  compile("".join(cell["source"]), f"cell {index}", "exec")
+          PYTHON
+      - name: Run synthetic workflow tests
+        run: python -m unittest discover -s tests -v

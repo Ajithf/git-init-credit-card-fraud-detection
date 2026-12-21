@@ -6,7 +6,7 @@
 
 A reproducible machine-learning study of credit-card transaction fraud detection, with an emphasis on class imbalance, leakage-aware preprocessing and practical model evaluation.
 
-**Author:** Ajith Francis Santhiyagu
+**Portfolio maintainer:** Ajith Francis Santhiyagu
 
 - **Portfolio:** https://ajithfrancissanthiyagu.netlify.app/
 - **GitHub:** https://github.com/Ajithf
@@ -26,9 +26,31 @@ The supplied dataset contains **284,807 rows and 31 columns** (Time, V1–V28, A
 
 The CSV is intentionally not committed to this public repository. Use a dataset copy you are authorised to access and keep it local.
 
-## Previously reported holdout baseline results (reproduction pending)
+## Verified baseline run — 21 December 2026
 
-The project report records these figures for a stratified 80/20 holdout split after duplicate removal (random state 42). The test set is reported as 56,746 transactions, including 95 fraud cases. **Verification status:** the professional notebook currently contains no saved execution outputs, and the dataset CSV is not included in this repository. These are reported historical figures, not independently reproduced results in this audit. Re-run the notebook with the authorised source dataset before using them as verified performance claims.
+An AI-assisted maintenance run on the uploaded CSV evaluated two class-weighted models on the same stratified holdout (56,746 transactions, 95 fraud cases). The full aggregate evidence, exact versions and dataset fingerprint are in [results/README.md](results/README.md).
+
+| Model | Precision | Recall | F1 | Average precision | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression (class-weighted) | 5.64% | 87.37% | 10.59% | 0.6719 | 0.9657 |
+| Random Forest (class-weighted) | 95.83% | 72.63% | 82.63% | 0.8106 | 0.9338 |
+
+Random Forest matches the historical rounded metrics and confusion matrix. The class-weighted Logistic Regression is a new alternative to SMOTE; the historical SMOTE result remains pending reproduction.
+
+### Quick start (Python 3.12)
+
+```bash
+python -m pip install -r requirements-baselines.txt
+python scripts/verify_dataset.py --data data/creditcard.csv
+python scripts/train_models.py --data data/creditcard.csv
+python -m unittest discover -s tests -v
+```
+
+Place an authorised CSV under `data/`. Source data and generated outputs are excluded from Git. The workflow also includes descriptive EDA (`scripts/explore_dataset.py`) and a separate train-only feature-selection experiment (`scripts/feature_engineering.py`), neither used to select the fixed baseline models.
+
+## Historical notebook baseline results (SMOTE rerun pending)
+
+The project report records these figures for a stratified 80/20 holdout split after duplicate removal (random state 42). The test set is reported as 56,746 transactions, including 95 fraud cases. **Verification status:** the professional notebook currently contains no saved execution outputs, and the dataset CSV is not included in this repository. These are historical figures; Random Forest has since been reproduced by the separate script above. The original SMOTE notebook is still awaiting execution.
 
 | Model | Accuracy | Precision | Recall | F1-score | Average precision | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -41,7 +63,7 @@ The project report records these figures for a stratified 80/20 holdout split af
 
 **Interpretation:** Logistic Regression identified more fraud cases (higher recall) but generated many more false positives. The class-weighted Random Forest had higher precision and average precision on this split, but missed more fraud cases. The right operating point depends on the cost of missed fraud and the capacity to review alerts.
 
-Treat these numbers as previously reported baselines pending reproduction. The separate legacy exploratory notebook contains an experiment that fits scaling to the full dataset and applies SMOTE before a subsequent train/test split; those outputs are affected by data leakage and must not be used as unbiased evaluation evidence. The professional notebook's code uses the correct split-before-SMOTE design, but requires a fresh run. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for the evidence review.
+Treat the SMOTE figures as previously reported, pending reproduction; the Random Forest result is corroborated by the real-data script. The separate legacy exploratory notebook contains an experiment that fits scaling to the full dataset and applies SMOTE before a subsequent train/test split; those outputs are affected by data leakage and must not be used as unbiased evaluation evidence. The professional notebook's code uses the correct split-before-SMOTE design, but requires a fresh run. See [MODEL_EVALUATION_RESULTS.md](MODEL_EVALUATION_RESULTS.md) and [PROJECT_AUDIT.md](PROJECT_AUDIT.md) for the evidence review.
 
 ## Methodology
 
@@ -49,7 +71,7 @@ Treat these numbers as previously reported baselines pending reproduction. The s
 - A stratified 80/20 train/test split is used.
 - SMOTE is applied only inside the Logistic Regression training pipeline.
 - The Random Forest uses class_weight=balanced_subsample on the original imbalanced training data; it does not use SMOTE.
-- The untouched test set retains the natural class distribution.
+- The held-out test set retains the natural class distribution; it has been examined in historical work, so it is not a prospectively independent test.
 - Metrics include precision, recall, F1-score, average precision, ROC-AUC and confusion-matrix counts.
 
 ## Reproducibility checklist

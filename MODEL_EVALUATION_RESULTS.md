@@ -1,5 +1,7 @@
 # Previously Reported Model Evaluation Results
 
+> **Update — 21 December 2026:** The class-weighted Random Forest was reproduced on the uploaded CSV with matching rounded scores and confusion matrix. A separate class-weighted Logistic Regression also ran successfully. See the [new real-data results](results/README.md); the historical SMOTE result remains unverified.
+
 > **Verification status — 20 December 2026:** The numerical results below were already published in the project materials, but the professional notebook in this repository currently has no saved execution outputs and the source CSV is not committed. They are recorded here as historical reported results, not independently reproduced results from this audit. Re-run with the authorised dataset before claiming them as verified.
 
 **Dataset:** user-provided `creditcard.csv`  

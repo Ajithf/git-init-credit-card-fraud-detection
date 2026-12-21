@@ -1,7 +1,8 @@
 """Generate exploratory analysis for the credit-card fraud dataset.
 
 The script removes exact duplicate rows for analysis, reports class imbalance,
-and saves plots locally. Generated files are not intended for Git commits.
+and saves plots locally. This is descriptive full-dataset EDA, not a source of
+model-selection decisions. Generated files are not intended for Git commits.
 """
 from __future__ import annotations
 
@@ -66,12 +67,13 @@ def explore_dataset(csv_path: Path, output_dir: Path) -> None:
     fig.savefig(output_dir / "class_distribution.png", dpi=160)
     plt.close(fig)
 
-    # Amount distribution: separate classes and use log1p for skewed values.
+    # Amount distributions use shared bins and a shared 99th-percentile cap.
     fig, ax = plt.subplots(figsize=(8, 5))
+    capped = data["Amount"].clip(upper=data["Amount"].quantile(0.99))
+    bins = np.histogram_bin_edges(capped, bins=60)
     for label, name in ((0, "Legitimate"), (1, "Fraud")):
-        values = data.loc[data["Class"] == label, "Amount"]
-        ax.hist(values.clip(upper=values.quantile(0.99)), bins=60, alpha=0.55, density=True, label=name)
-    ax.set_xlabel("Transaction amount (values capped at each class's 99th percentile)")
+        ax.hist(capped.loc[data["Class"] == label], bins=bins, alpha=0.55, density=True, label=name)
+    ax.set_xlabel("Transaction amount (shared 99th-percentile cap)")
     ax.set_ylabel("Density")
     ax.set_title("Transaction amount distributions")
     ax.legend()
@@ -81,9 +83,10 @@ def explore_dataset(csv_path: Path, output_dir: Path) -> None:
 
     # Time is elapsed seconds in the source dataset, not a clock time.
     fig, ax = plt.subplots(figsize=(8, 5))
+    bins = np.histogram_bin_edges(data["Time"], bins=60)
     for label, name in ((0, "Legitimate"), (1, "Fraud")):
         values = data.loc[data["Class"] == label, "Time"]
-        ax.hist(values, bins=60, alpha=0.55, density=True, label=name)
+        ax.hist(values, bins=bins, alpha=0.55, density=True, label=name)
     ax.set_xlabel("Elapsed seconds from the dataset's reference point")
     ax.set_ylabel("Density")
     ax.set_title("Transaction time distribution")

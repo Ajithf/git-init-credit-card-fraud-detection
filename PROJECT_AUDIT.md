@@ -1,5 +1,7 @@
 # Credit Card Fraud Detection — Project Audit
 
+> **Follow-up — 21 December 2026:** The dataset audit and both class-weighted baselines were executed successfully; the Random Forest matched the previously reported metrics. See [real-data evidence](results/README.md). The original SMOTE notebook remains pending. The feature-selection syntax error was corrected and automated Python tests were added. The following is the preserved 20 December audit.
+
 **Repository:** [Ajithf/git-init-credit-card-fraud-detection](https://github.com/Ajithf/git-init-credit-card-fraud-detection)  
 **Portfolio author shown in repository:** Ajith Francis Santhiyagu  
 **Audit date:** 20 December 2026

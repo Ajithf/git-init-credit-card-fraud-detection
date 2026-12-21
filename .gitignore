@@ -25,3 +25,6 @@ data/
 *.pkl
 *.joblib
 *.h5
+
+# Generated exploratory-analysis outputs
+outputs/

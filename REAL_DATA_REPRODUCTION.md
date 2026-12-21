@@ -5,6 +5,8 @@
 
 The professional notebook was successfully executed on the original checksum-verified dataset, and saved aggregate outputs. Both original models matched the earlier evaluation; a separate class-weighted Logistic Regression alternative also ran. See [real-data evidence](results/NOTEBOOK_REPRODUCTION.md). The source CSV remains private.
 
+For the simplest reviewer commands, setup, troubleshooting and observed execution times, see the [run guide](RUN_GUIDE.md).
+
 ## 1. Required dataset
 
 Place the authorised `creditcard.csv` file at one of these paths:

@@ -11,6 +11,23 @@ A reproducible machine-learning study of credit-card transaction fraud detection
 - **Portfolio:** https://ajithfrancissanthiyagu.netlify.app/
 - **GitHub:** https://github.com/Ajithf
 
+## Start here — run the project
+
+From a cloned repository with Python 3.12:
+
+```bash
+python scripts/run_project.py results
+```
+
+This prints the committed, verified real-data metrics immediately (no dataset or packages). For freshly computed output without the original CSV:
+
+```bash
+python -m pip install -r requirements-baselines.txt
+python scripts/run_project.py demo
+```
+
+For full reproduction, installation, dataset setup, output files and elapsed-time reporting, follow the **[step-by-step run guide](RUN_GUIDE.md)** and **[measured runtime](results/RUNTIME.md)**. The demo uses synthetic data; it is not a real-data benchmark.
+
 ## Project resources
 
 - [Live project website](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)

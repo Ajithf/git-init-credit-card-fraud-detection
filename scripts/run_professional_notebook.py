@@ -15,6 +15,7 @@ import json
 import os
 import platform
 from pathlib import Path
+from time import perf_counter
 
 import imblearn
 import matplotlib
@@ -44,6 +45,7 @@ def run_notebook(output_dir: Path) -> None:
             if cell.cell_type != "code":
                 continue
             count += 1
+            cell_started = perf_counter()
             print(f"Executing notebook code cell {count}/{total}", flush=True)
             outputs = []
 
@@ -77,6 +79,7 @@ def run_notebook(output_dir: Path) -> None:
                     print(output.data["text/plain"], flush=True)
             cell.outputs = outputs
             cell.execution_count = count
+            print(f"Cell {count}/{total} completed in {perf_counter() - cell_started:.2f}s", flush=True)
 
         notebook.metadata["execution_method"] = "Sequential execution of notebook source cells in Python"
         nbformat.validate(notebook)

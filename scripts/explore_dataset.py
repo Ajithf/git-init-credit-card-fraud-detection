@@ -11,6 +11,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 EXPECTED_COLUMNS = ["Time", *[f"V{i}" for i in range(1, 29)], "Amount", "Class"]
@@ -28,7 +29,7 @@ def explore_dataset(csv_path: Path, output_dir: Path) -> None:
         raise ValueError("Class must contain both non-missing binary values 0 and 1.")
     if data[EXPECTED_COLUMNS].select_dtypes(exclude="number").shape[1]:
         raise TypeError("All expected dataset columns must be numeric.")
-    if not __import__("numpy").isfinite(data[EXPECTED_COLUMNS].to_numpy()).all():
+    if not np.isfinite(data[EXPECTED_COLUMNS].to_numpy()).all():
         raise ValueError("Dataset contains infinite or non-finite values.")
 
     duplicate_count = int(data.duplicated().sum())

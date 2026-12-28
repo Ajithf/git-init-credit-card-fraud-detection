@@ -1,6 +1,6 @@
 # Validated notebook runtime (Python 3.12).
 -r requirements-baselines.txt
-scipy==1.17.0
+scipy==1.18.1
 imbalanced-learn==0.14.1
 sklearn-compat==0.1.7
 seaborn==0.13.2

@@ -115,6 +115,10 @@ This executes the maintained notebook source sequentially and saves the executed
 
 The older `Credit_card.ipynb` is retained as exploratory history. Its code scales the full feature matrix before splitting and applies SMOTE to the full dataset before a later train/test split. This exposes the evaluation data to preprocessing/resampling and makes those experiments unsuitable as unbiased holdout results. Use the professional notebook for the documented split-before-resampling methodology.
 
+## Licensing and maintenance
+
+See [licensing and dataset provenance](LICENSING.md) and [dependency security status](SECURITY.md). The separate security workflow exposes known package advisories; it does not certify production readiness.
+
 ## Responsible use and limitations
 
 This is an educational analytical project, not a production fraud-prevention system. The evaluation uses one random stratified split, not temporal validation. Further work should include cross-validation, threshold selection on validation data, calibration, cost-sensitive evaluation, robustness checks, monitoring and model governance. Predictions should not be used as the sole basis for financial decisions.

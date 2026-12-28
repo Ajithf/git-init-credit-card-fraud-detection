@@ -2,6 +2,8 @@
 ### Machine Learning • Imbalanced Classification • Model Evaluation
 
 ![Quality checks](https://github.com/Ajithf/git-init-credit-card-fraud-detection/actions/workflows/quality-checks.yml/badge.svg)
+![Core dependency audit](https://github.com/Ajithf/git-init-credit-card-fraud-detection/actions/workflows/core-dependency-audit.yml/badge.svg?branch=main)
+![Extended dependency audit](https://github.com/Ajithf/git-init-credit-card-fraud-detection/actions/workflows/dependency-audit.yml/badge.svg?branch=main)
 [![Live project](https://img.shields.io/badge/Project-Website-2563eb)](https://git-init-credit-card-fraud-detection-ajithfs-projects.vercel.app/)
 
 A reproducible machine-learning study of credit-card transaction fraud detection, with an emphasis on class imbalance, leakage-aware preprocessing and practical model evaluation.
@@ -22,11 +24,11 @@ python scripts/run_project.py results
 This prints the committed, verified real-data metrics immediately (no dataset or packages). For freshly computed output without the original CSV:
 
 ```bash
-python -m pip install -r requirements-baselines.txt
+python -m pip install -r requirements-core.txt
 python scripts/run_project.py demo
 ```
 
-For full reproduction, installation, dataset setup, output files and elapsed-time reporting, follow the **[step-by-step run guide](RUN_GUIDE.md)** and **[measured runtime](results/RUNTIME.md)**. The demo uses synthetic data; it is not a real-data benchmark.
+For full reproduction, installation, dataset setup, output files and elapsed-time reporting, follow the **[step-by-step run guide](RUN_GUIDE.md)** and **[measured runtime](results/RUNTIME.md)**. The demo uses synthetic data; it is not a real-data benchmark. The core requirements deliberately exclude plotting and Jupyter dependencies. For optional exploratory plots, install `requirements-baselines.txt`; the full notebook uses `requirements-notebook.txt`.
 
 ## Project resources
 
@@ -57,13 +59,13 @@ Random Forest matches the historical rounded metrics and confusion matrix. The c
 ### Quick start (Python 3.12)
 
 ```bash
-python -m pip install -r requirements-baselines.txt
+python -m pip install -r requirements-core.txt
 python scripts/verify_dataset.py --data data/creditcard.csv
 python scripts/train_models.py --data data/creditcard.csv
 python -m unittest discover -s tests -v
 ```
 
-Place an authorised CSV under `data/`. Source data and generated outputs are excluded from Git. The workflow also includes descriptive EDA (`scripts/explore_dataset.py`) and a separate train-only feature-selection experiment (`scripts/feature_engineering.py`), neither used to select the fixed baseline models.
+Place an authorised CSV under `data/`. Source data and generated outputs are excluded from Git. With the optional plotting dependencies installed, the workflow also includes descriptive EDA (`scripts/explore_dataset.py`) and a separate train-only feature-selection experiment (`scripts/feature_engineering.py`), neither used to select the fixed baseline models.
 
 ## Original notebook baseline results — reproduced on 21 December 2026
 
@@ -117,7 +119,7 @@ The older `Credit_card.ipynb` is retained as exploratory history. Its code scale
 
 ## Licensing and maintenance
 
-See [licensing and dataset provenance](LICENSING.md) and [dependency security status](SECURITY.md). The separate security workflow exposes known package advisories; it does not certify production readiness.
+See [licensing and dataset provenance](LICENSING.md) and [dependency security status](SECURITY.md). Core (model-only) and extended (plotting/notebook) dependency audits are displayed separately; neither certifies production readiness. The extended environment retains the documented unresolved Pillow advisory.
 
 ## Responsible use and limitations
 

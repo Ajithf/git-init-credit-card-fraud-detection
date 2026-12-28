@@ -1,13 +1,13 @@
 # Run guide — Credit Card Fraud Detection
 
-**Portfolio maintainer:** Ajith Francis Santhiyagu · **Python 3.12** · **Updated:** 21 December 2026
+**Portfolio maintainer:** Ajith Francis Santhiyagu · **Python 3.12** · **Updated:** 28 December 2026
 
 ## Choose what you want to run
 
 | Mode | Requires installation? | Requires original data? | Output |
 |---|---|---|---|
 | View saved results | Python only | No | Previously reproduced real-data metrics |
-| Quick demo | Baseline dependencies | No | Freshly computed synthetic-data metrics for two models |
+| Quick demo | Core dependencies | No | Freshly computed synthetic-data metrics for two models |
 | Full reproduction | Notebook dependencies | Yes | Fresh SMOTE + Random Forest evaluation, plots and executed notebook |
 
 Review the [already executed notebook](Credit_Card_Fraud_Detection_Professional.ipynb) and [aggregate evidence](results/NOTEBOOK_REPRODUCTION.md) directly on GitHub without downloading anything. To run locally, follow the commands below.
@@ -53,14 +53,16 @@ Completed results in ...s.
 ## 3. Quick runnable demo and automated tests (no dataset)
 
 ```bash
-python -m pip install -r requirements-baselines.txt
+python -m pip install -r requirements-core.txt
 python scripts/run_project.py demo
 python -m unittest discover -s tests -v
 ```
 
-The demo generates 240 synthetic transactions and fits the supplementary class-weighted Logistic Regression and Random Forest pipelines. It prints evaluation metrics, writes `outputs/reviewer_demo/metrics.csv` and `runtime.json`, and does not need Jupyter or Kaggle. These artificial results are **not** real fraud-detection performance. The tests check schema, duplicate handling, split, feature selection and evaluation.
+The demo generates 240 synthetic transactions and fits the supplementary class-weighted Logistic Regression and Random Forest pipelines. It prints evaluation metrics, writes `outputs/reviewer_demo/metrics.csv` and `runtime.json`, and does not need Jupyter, Kaggle, Matplotlib or Pillow. The core environment is audited independently. These artificial results are **not** real fraud-detection performance. The tests check schema, duplicate handling, split, feature selection and evaluation.
 
 ## 4. Full real-data reproduction
+
+The full notebook requires the optional visualization stack. Review the [extended dependency advisory](SECURITY.md) before installing; do not process untrusted images. For the separate class-weighted baseline (without plots or Pillow), use `requirements-core.txt` and `python scripts/train_models.py --data data/creditcard.csv` after obtaining the authorised dataset.
 
 1. Read the [Worldline/ULB dataset terms](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and download the original CSV (approximately 151 MB extracted). You may need to sign in to Kaggle.
 2. Extract and place it at `data/creditcard.csv` under the repository root. Do not commit the CSV.

@@ -110,9 +110,13 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements-baselines.txt
+          cache-dependency-path: requirements-core.txt
       - name: Install dependencies
-        run: python -m pip install -r requirements-baselines.txt
+        run: python -m pip install -r requirements-core.txt
+      - name: Validate core dependency installation
+        run: |
+          python -m pip check
+          python -c 'import importlib.util; assert importlib.util.find_spec("PIL") is None, "Unexpected Pillow in core environment"'
       - name: Compile sources and professional notebook cells
         run: |
           python -m compileall -q scripts tests

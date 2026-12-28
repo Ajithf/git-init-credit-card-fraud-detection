@@ -1,5 +1,3 @@
-# Versions used for the supplementary baseline run (Python 3.12).
-numpy==2.3.5
-pandas==2.2.3
-scikit-learn==1.8.0
+# Baseline with optional plotting; numerical package pins are inherited from the core model environment.
+-r requirements-core.txt
 matplotlib==3.10.8

@@ -20,12 +20,12 @@ Obtain the CSV from [Worldline / ULB on Kaggle](https://www.kaggle.com/datasets/
 ## 2. Verified script path
 
 ```bash
-python -m pip install -r requirements-baselines.txt
+python -m pip install -r requirements-core.txt
 python scripts/train_models.py --data data/creditcard.csv
 python -m unittest discover -s tests -v
 ```
 
-Python 3.12 and the pinned baseline dependencies are recommended. Outputs go to `outputs/baselines/`; compare them against [results](results/README.md). The notebook-specific SMOTE workflow is described separately below.
+Python 3.12 and the pinned core model dependencies are recommended. To generate optional EDA figures, install `requirements-baselines.txt` in a separate environment and consult [security status](SECURITY.md). Outputs go to `outputs/baselines/`; compare them against [results](results/README.md). The notebook-specific SMOTE workflow is described separately below.
 
 ## 3. Notebook environment
 

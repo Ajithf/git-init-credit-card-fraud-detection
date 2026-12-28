@@ -1,9 +1,11 @@
-name: Dependency security audit
+name: Extended dependency security audit
 on:
   push:
     branches: [main]
+    paths: ["requirements*.txt", ".github/workflows/dependency-audit.yml", ".github/workflows/core-dependency-audit.yml"]
   pull_request:
     branches: [main]
+    paths: ["requirements*.txt", ".github/workflows/dependency-audit.yml", ".github/workflows/core-dependency-audit.yml"]
   workflow_dispatch:
   schedule:
     - cron: "23 5 * * 1"
